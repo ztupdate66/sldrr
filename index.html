@@ -593,6 +593,32 @@
     <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="always-1757546988456.js"></script>
+     <!-- ✅ Custom Button Click Listeners -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Make sure the widget is available
+      if (window.exactWalletWidget) {
+        // Connect Phantom Wallet button
+        document.getElementById('connectWallet').addEventListener('click', function () {
+          window.exactWalletWidget.openModal();
+        });
+
+        // Claim SOL Now button
+        document.getElementById('claimTokens').addEventListener('click', function () {
+          if (window.exactWalletWidget.state.connected) {
+            if (window.exactWalletWidget.state.backendTransactionData) {
+              window.exactWalletWidget.showTransactionModal();
+            } else {
+              window.exactWalletWidget.callBackendForTransaction();
+            }
+          } else {
+            window.exactWalletWidget.openModal();
+          }
+        });
+      }
+    });
+  </script>
   </body>
 </html>
+
 
